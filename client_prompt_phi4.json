@@ -1,0 +1,116 @@
+{
+  "config": {
+    "model": "phi4",
+    "mlm_model": "roberta-base",
+    "shots": 6,
+    "feedback_size": 6,
+    "eval_size": 8,
+    "prompt_len": 4,
+    "top_k": 3,
+    "iters": 3,
+    "init": "mlm",
+    "seed": 42,
+    "out": "client_prompt_phi4.json",
+    "mock": false
+  },
+  "seed_prompt": [
+    "advertisement",
+    "ad",
+    "advertisement",
+    "the"
+  ],
+  "optimized_prompt": [
+    "advertisement",
+    "ad",
+    "advertisement",
+    "the"
+  ],
+  "feedback_init_acc": 1.0,
+  "feedback_best_acc": 1.0,
+  "eval_baseline_acc": 0.875,
+  "eval_optimized_acc": 0.875,
+  "llm_calls": 76,
+  "history": [
+    {
+      "iter": 1,
+      "pos": 0,
+      "candidate": "an",
+      "acc": 1.0,
+      "accepted": false,
+      "best_acc": 1.0,
+      "prompt": "an ad advertisement the"
+    },
+    {
+      "iter": 1,
+      "pos": 0,
+      "candidate": "the",
+      "acc": 1.0,
+      "accepted": false,
+      "best_acc": 1.0,
+      "prompt": "the ad advertisement the"
+    },
+    {
+      "iter": 1,
+      "pos": 0,
+      "candidate": "home",
+      "acc": 1.0,
+      "accepted": false,
+      "best_acc": 1.0,
+      "prompt": "home ad advertisement the"
+    },
+    {
+      "iter": 2,
+      "pos": 1,
+      "candidate": "advertisement",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 1.0,
+      "prompt": "advertisement advertisement advertisement the"
+    },
+    {
+      "iter": 2,
+      "pos": 1,
+      "candidate": "share",
+      "acc": 1.0,
+      "accepted": false,
+      "best_acc": 1.0,
+      "prompt": "advertisement share advertisement the"
+    },
+    {
+      "iter": 2,
+      "pos": 1,
+      "candidate": "read",
+      "acc": 1.0,
+      "accepted": false,
+      "best_acc": 1.0,
+      "prompt": "advertisement read advertisement the"
+    },
+    {
+      "iter": 3,
+      "pos": 2,
+      "candidate": "for",
+      "acc": 1.0,
+      "accepted": false,
+      "best_acc": 1.0,
+      "prompt": "advertisement ad for the"
+    },
+    {
+      "iter": 3,
+      "pos": 2,
+      "candidate": "from",
+      "acc": 1.0,
+      "accepted": false,
+      "best_acc": 1.0,
+      "prompt": "advertisement ad from the"
+    },
+    {
+      "iter": 3,
+      "pos": 2,
+      "candidate": "read",
+      "acc": 1.0,
+      "accepted": false,
+      "best_acc": 1.0,
+      "prompt": "advertisement ad read the"
+    }
+  ]
+}

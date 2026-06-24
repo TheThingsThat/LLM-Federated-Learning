@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Editor / agent config
+.claude/
+
+# Secrets — API keys are read from ~/.navigator_key or env, never committed
+.navigator_key
+*.key
+
+# GLUE data (large; auto-downloaded via `datasets`, see feddtpt/data_glue.py)
+SST-2/
+
+# Verbose run logs (key results are summarized in README)
+*.log

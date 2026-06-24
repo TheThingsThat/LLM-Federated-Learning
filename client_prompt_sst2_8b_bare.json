@@ -1,0 +1,753 @@
+{
+  "config": {
+    "task": "sst2",
+    "provider": "navigator",
+    "model": "llama-3.1-8b-instruct",
+    "concurrency": 4,
+    "max_tokens": 16,
+    "mlm_model": "roberta-large",
+    "shots": 16,
+    "feedback_size": 64,
+    "dev_size": 0,
+    "eval_size": 200,
+    "prompt_len": 8,
+    "top_k": 5,
+    "max_iters": 24,
+    "init": "task",
+    "seed_prompt": "determine whether the tone of the following text is positive and negative",
+    "bare": true,
+    "seed": 42,
+    "out": "client_prompt_sst2_8b_bare.json",
+    "mock": false
+  },
+  "seed_prompt": [
+    "determine",
+    "whether",
+    "the",
+    "tone",
+    "of",
+    "the",
+    "following",
+    "text",
+    "is",
+    "positive",
+    "and",
+    "negative"
+  ],
+  "optimized_prompt": [
+    "determine",
+    "that",
+    "each",
+    "tone",
+    "of",
+    "the",
+    "following",
+    "text",
+    "is",
+    "positive",
+    "and",
+    "negative"
+  ],
+  "dev_selected_prompt": [
+    "determine",
+    "whether",
+    "the",
+    "tone",
+    "of",
+    "the",
+    "following",
+    "text",
+    "is",
+    "positive",
+    "and",
+    "negative"
+  ],
+  "feedback_init_acc": 0.875,
+  "feedback_best_acc": 0.96875,
+  "dev_init_acc": 0.0,
+  "dev_best_acc": 0.0,
+  "eval_baseline_acc": 0.87,
+  "eval_optimized_acc": 0.89,
+  "eval_guarded_acc": null,
+  "dev_trace": [],
+  "n_iterations": 15,
+  "converged": true,
+  "llm_calls": 5264,
+  "history": [
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "check",
+      "acc": 0.84375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "consider",
+      "acc": 0.875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "note",
+      "acc": 0.84375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "see",
+      "acc": 0.859375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "notice",
+      "acc": 0.84375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "if",
+      "acc": 0.875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "that",
+      "acc": 0.921875,
+      "delta": 0.046875,
+      "accepted": true
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "where",
+      "acc": 0.90625,
+      "delta": 0.03125,
+      "accepted": true
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "how",
+      "acc": 0.890625,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "when",
+      "acc": 0.921875,
+      "delta": 0.046875,
+      "accepted": true
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "your",
+      "acc": 0.9375,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "each",
+      "acc": 0.96875,
+      "delta": 0.046875,
+      "accepted": true
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "overall",
+      "acc": 0.90625,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "every",
+      "acc": 0.96875,
+      "delta": 0.046875,
+      "accepted": true
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "this",
+      "acc": 0.90625,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "part",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "line",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "word",
+      "acc": 0.796875,
+      "delta": -0.171875,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "character",
+      "acc": 0.703125,
+      "delta": -0.265625,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "element",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "in",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "within",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "from",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "for",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "on",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "this",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "your",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "all",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "any",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "that",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "above",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "given",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "highlighted",
+      "acc": 0.875,
+      "delta": -0.09375,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "original",
+      "acc": 0.875,
+      "delta": -0.09375,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "quoted",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "words",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "sentence",
+      "acc": 0.90625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "sentences",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "tone",
+      "acc": 0.90625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "phrase",
+      "acc": 0.90625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "are",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "was",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "contains",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "includes",
+      "acc": 0.875,
+      "delta": -0.09375,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "represents",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "neutral",
+      "acc": 0.578125,
+      "delta": -0.390625,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "equal",
+      "acc": 0.59375,
+      "delta": -0.375,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "distinct",
+      "acc": 0.515625,
+      "delta": -0.453125,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "high",
+      "acc": 0.578125,
+      "delta": -0.390625,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "flat",
+      "acc": 0.5,
+      "delta": -0.46875,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "or",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "not",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "nor",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "to",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "versus",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "neutral",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "consistent",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "equal",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "positive",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "stable",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "determine",
+      "new": "remember",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "determine",
+      "new": "imagine",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "determine",
+      "new": "assuming",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "determine",
+      "new": "so",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "determine",
+      "new": "and",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "that",
+      "new": "whether",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "that",
+      "new": "why",
+      "acc": 0.90625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "that",
+      "new": "what",
+      "acc": 0.90625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "that",
+      "new": "which",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "that",
+      "new": "between",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "each",
+      "new": "the",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "each",
+      "new": "all",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "each",
+      "new": "both",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "each",
+      "new": "their",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "each",
+      "new": "that",
+      "acc": 0.90625,
+      "delta": -0.0625,
+      "accepted": false
+    }
+  ]
+}

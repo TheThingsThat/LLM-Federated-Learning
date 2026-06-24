@@ -1,0 +1,643 @@
+{
+  "config": {
+    "task": "rte",
+    "provider": "navigator",
+    "model": null,
+    "concurrency": 8,
+    "mlm_model": "roberta-base",
+    "shots": 16,
+    "feedback_size": 40,
+    "eval_size": 60,
+    "prompt_len": 8,
+    "top_k": 5,
+    "max_iters": 14,
+    "init": "task",
+    "seed": 42,
+    "out": "client_prompt_rte.json",
+    "mock": false
+  },
+  "seed_prompt": [
+    "determine",
+    "whether",
+    "the",
+    "first",
+    "sentence",
+    "entails",
+    "the",
+    "second",
+    "sentence",
+    "answer",
+    "yes",
+    "or",
+    "no"
+  ],
+  "optimized_prompt": [
+    "determine",
+    "whether",
+    "the",
+    "first",
+    "sentence",
+    "entails",
+    "the",
+    "second",
+    "sentence",
+    "answer",
+    "yes",
+    "or",
+    "no"
+  ],
+  "feedback_init_acc": 0.975,
+  "feedback_best_acc": 0.975,
+  "eval_baseline_acc": 0.8333333333333334,
+  "eval_optimized_acc": 0.8333333333333334,
+  "n_iterations": 13,
+  "converged": true,
+  "llm_calls": 2760,
+  "history": [
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "asked",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "ask",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "question",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "or",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "and",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "if",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "how",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "why",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "that",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "when",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "your",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "this",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "that",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "their",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "its",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "first",
+      "new": "third",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "first",
+      "new": "second",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "first",
+      "new": "last",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "first",
+      "new": "previous",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "first",
+      "new": "preceding",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "sentence",
+      "new": "question",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "sentence",
+      "new": "statement",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "sentence",
+      "new": "answer",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "sentence",
+      "new": "word",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "sentence",
+      "new": "paragraph",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "entails",
+      "new": "or",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "entails",
+      "new": "and",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "entails",
+      "new": "follows",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "entails",
+      "new": "answers",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "entails",
+      "new": "is",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "the",
+      "new": "any",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "the",
+      "new": "your",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "the",
+      "new": "this",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "the",
+      "new": "no",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "the",
+      "new": "its",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "second",
+      "new": "last",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "second",
+      "new": "following",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "second",
+      "new": "next",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "second",
+      "new": "third",
+      "acc": 0.95,
+      "delta": -0.025000000000000022,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "second",
+      "new": "final",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "sentence",
+      "new": "and",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "sentence",
+      "new": "to",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "sentence",
+      "new": "word",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "sentence",
+      "new": "or",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "sentence",
+      "new": "question",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "answer",
+      "new": "of",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "answer",
+      "new": "with",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "answer",
+      "new": "by",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "answer",
+      "new": "in",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "answer",
+      "new": "meaning",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "yes",
+      "new": "no",
+      "acc": 0.925,
+      "delta": -0.04999999999999993,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "yes",
+      "new": "affirmative",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "yes",
+      "new": "answer",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "yes",
+      "new": "positive",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "yes",
+      "new": "to",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "or",
+      "new": "answer",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "or",
+      "new": "yes",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "or",
+      "new": "and",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "or",
+      "new": "no",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "or",
+      "new": "reply",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "no",
+      "new": "not",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "no",
+      "new": "yes",
+      "acc": 0.95,
+      "delta": -0.025000000000000022,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "no",
+      "new": "negative",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "no",
+      "new": "without",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "no",
+      "new": "disagree",
+      "acc": 0.975,
+      "delta": 0.0,
+      "accepted": false
+    }
+  ]
+}

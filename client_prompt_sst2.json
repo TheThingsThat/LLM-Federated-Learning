@@ -1,0 +1,213 @@
+{
+  "config": {
+    "model": "phi4",
+    "mlm_model": "roberta-base",
+    "shots": 16,
+    "feedback_size": 20,
+    "eval_size": 24,
+    "prompt_len": 8,
+    "top_k": 3,
+    "max_iters": 6,
+    "init": "task",
+    "seed": 42,
+    "out": "client_prompt_sst2.json",
+    "mock": false
+  },
+  "seed_prompt": [
+    "classify",
+    "the",
+    "sentiment",
+    "of",
+    "this",
+    "movie",
+    "review",
+    "as",
+    "positive",
+    "or",
+    "negative"
+  ],
+  "optimized_prompt": [
+    "classify",
+    "the",
+    "sentiment",
+    "of",
+    "this",
+    "movie",
+    "review",
+    "as",
+    "positive",
+    "or",
+    "negative"
+  ],
+  "feedback_init_acc": 0.9,
+  "feedback_best_acc": 0.9,
+  "eval_baseline_acc": 0.9583333333333334,
+  "eval_optimized_acc": 0.9583333333333334,
+  "n_iterations": 6,
+  "converged": false,
+  "llm_calls": 428,
+  "history": [
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "classify",
+      "new": "rate",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "classify",
+      "new": "consider",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "classify",
+      "new": "rating",
+      "acc": 0.85,
+      "delta": -0.050000000000000044,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "the",
+      "new": "any",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "the",
+      "new": "that",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "the",
+      "new": "overall",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "sentiment",
+      "new": "contents",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "sentiment",
+      "new": "content",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "sentiment",
+      "new": "results",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "of",
+      "new": "in",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "of",
+      "new": "surrounding",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "of",
+      "new": "on",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "this",
+      "new": "the",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "this",
+      "new": "your",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "this",
+      "new": "any",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "movie",
+      "new": "particular",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "movie",
+      "new": "research",
+      "acc": 0.9,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "movie",
+      "new": "negative",
+      "acc": 0.8,
+      "delta": -0.09999999999999998,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# FedDTPT core client optimizer
+torch
+transformers
+scikit-learn
+numpy
+scipy
+datasets
+ollama
+pytest

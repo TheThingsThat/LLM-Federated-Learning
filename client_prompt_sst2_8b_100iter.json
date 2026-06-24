@@ -1,0 +1,1609 @@
+{
+  "config": {
+    "task": "sst2",
+    "provider": "navigator",
+    "model": "llama-3.1-8b-instruct",
+    "concurrency": 4,
+    "max_tokens": 16,
+    "mlm_model": "roberta-large",
+    "shots": 16,
+    "feedback_size": 64,
+    "dev_size": 60,
+    "eval_size": 200,
+    "prompt_len": 8,
+    "top_k": 8,
+    "max_iters": 100,
+    "init": "task",
+    "seed_prompt": "determine whether the tone of the following text is positive and negative",
+    "bare": true,
+    "seed": 42,
+    "out": "client_prompt_sst2_8b_100iter.json",
+    "mock": false
+  },
+  "seed_prompt": [
+    "determine",
+    "whether",
+    "the",
+    "tone",
+    "of",
+    "the",
+    "following",
+    "text",
+    "is",
+    "positive",
+    "and",
+    "negative"
+  ],
+  "optimized_prompt": [
+    "about",
+    "both",
+    "the",
+    "tone",
+    "of",
+    "the",
+    "following",
+    "text",
+    "both",
+    "positive",
+    "and",
+    "negative"
+  ],
+  "dev_selected_prompt": [
+    "about",
+    "both",
+    "the",
+    "tone",
+    "of",
+    "the",
+    "following",
+    "text",
+    "is",
+    "positive",
+    "and",
+    "negative"
+  ],
+  "feedback_init_acc": 0.875,
+  "feedback_best_acc": 0.96875,
+  "dev_init_acc": 0.8166666666666667,
+  "dev_best_acc": 0.85,
+  "eval_baseline_acc": 0.89,
+  "eval_optimized_acc": 0.92,
+  "eval_guarded_acc": 0.915,
+  "dev_trace": [
+    {
+      "iteration": 1,
+      "feedback_acc": 0.890625,
+      "dev_acc": 0.7833333333333333,
+      "prompt": "about whether the tone of the following text is positive and negative"
+    },
+    {
+      "iteration": 2,
+      "feedback_acc": 0.953125,
+      "dev_acc": 0.85,
+      "prompt": "about both the tone of the following text is positive and negative"
+    },
+    {
+      "iteration": 9,
+      "feedback_acc": 0.96875,
+      "dev_acc": 0.85,
+      "prompt": "about both the tone of the following text both positive and negative"
+    }
+  ],
+  "n_iterations": 21,
+  "converged": true,
+  "llm_calls": 11656,
+  "history": [
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "check",
+      "acc": 0.84375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "consider",
+      "acc": 0.875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "note",
+      "acc": 0.84375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "see",
+      "acc": 0.859375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "notice",
+      "acc": 0.828125,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "about",
+      "acc": 0.890625,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "discuss",
+      "acc": 0.84375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "determine",
+      "new": "ask",
+      "acc": 0.859375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "why",
+      "acc": 0.90625,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "how",
+      "acc": 0.90625,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "where",
+      "acc": 0.90625,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "what",
+      "acc": 0.90625,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "if",
+      "acc": 0.84375,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "which",
+      "acc": 0.890625,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "both",
+      "acc": 0.953125,
+      "delta": 0.0625,
+      "accepted": true
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "whether",
+      "new": "when",
+      "acc": 0.875,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "this",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "both",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "my",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "main",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "and",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "your",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "general",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "each",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "meaning",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "content",
+      "acc": 0.90625,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "contents",
+      "acc": 0.890625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "context",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "interpretation",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "majority",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "part",
+      "acc": 0.90625,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "tone",
+      "new": "nature",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "in",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "and",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "that",
+      "acc": 0.90625,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "where",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "the",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "when",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "for",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "of",
+      "new": "to",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "this",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "and",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "that",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "your",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "my",
+      "acc": 0.90625,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "their",
+      "acc": 0.890625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "these",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "the",
+      "new": "text",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "above",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "main",
+      "acc": 0.890625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "post",
+      "acc": 0.90625,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "blog",
+      "acc": 0.84375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "entire",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "quoted",
+      "acc": 0.875,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "original",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "following",
+      "new": "same",
+      "acc": 0.796875,
+      "delta": -0.15625,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "article",
+      "acc": 0.859375,
+      "delta": -0.09375,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "post",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "comments",
+      "acc": 0.875,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "posts",
+      "acc": 0.78125,
+      "delta": -0.171875,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "paragraph",
+      "acc": 0.9375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "statements",
+      "acc": 0.90625,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "section",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "text",
+      "new": "articles",
+      "acc": 0.734375,
+      "delta": -0.21875,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "as",
+      "acc": 0.890625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "being",
+      "acc": 0.890625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "both",
+      "acc": 0.96875,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "are",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "and",
+      "acc": 0.828125,
+      "delta": -0.125,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "in",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "to",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "is",
+      "new": "for",
+      "acc": 0.90625,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "positively",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "negative",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "neutral",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "affirmative",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "constructive",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "positives",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "optimistic",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "positive",
+      "new": "favorable",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "or",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "nor",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "an",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "to",
+      "acc": 0.90625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "vs",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "versus",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "ans",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "and",
+      "new": "as",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "positive",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "neutral",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "critical",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "negatives",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "constructive",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "pessimistic",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "derogatory",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "negative",
+      "new": "negatively",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "about",
+      "new": "make",
+      "acc": 0.75,
+      "delta": -0.21875,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "about",
+      "new": "keep",
+      "acc": 0.75,
+      "delta": -0.21875,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "about",
+      "new": "change",
+      "acc": 0.6875,
+      "delta": -0.28125,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "about",
+      "new": "take",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "about",
+      "new": "read",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "about",
+      "new": "be",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "about",
+      "new": "use",
+      "acc": 0.6875,
+      "delta": -0.28125,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 0,
+      "old": "about",
+      "new": "with",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "both",
+      "new": "keeping",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "both",
+      "new": "making",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "both",
+      "new": "keep",
+      "acc": 0.8125,
+      "delta": -0.15625,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "both",
+      "new": "changing",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "both",
+      "new": "make",
+      "acc": 0.84375,
+      "delta": -0.125,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "both",
+      "new": "rendering",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "both",
+      "new": "makes",
+      "acc": 0.828125,
+      "delta": -0.140625,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 1,
+      "old": "both",
+      "new": "is",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "the",
+      "new": "different",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "the",
+      "new": "negative",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "the",
+      "new": "positive",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "the",
+      "new": "political",
+      "acc": 0.796875,
+      "delta": -0.171875,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "the",
+      "new": "overall",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "the",
+      "new": "of",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "the",
+      "new": "possible",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 2,
+      "old": "the",
+      "new": "in",
+      "acc": 0.875,
+      "delta": -0.09375,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 3,
+      "old": "tone",
+      "new": "implications",
+      "acc": 0.78125,
+      "delta": -0.1875,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 3,
+      "old": "tone",
+      "new": "meanings",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 3,
+      "old": "tone",
+      "new": "comments",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 3,
+      "old": "tone",
+      "new": "parts",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 3,
+      "old": "tone",
+      "new": "interpretations",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 3,
+      "old": "tone",
+      "new": "impact",
+      "acc": 0.828125,
+      "delta": -0.140625,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 3,
+      "old": "tone",
+      "new": "accuracy",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 3,
+      "old": "tone",
+      "new": "aspects",
+      "acc": 0.828125,
+      "delta": -0.140625,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 4,
+      "old": "of",
+      "new": "with",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 4,
+      "old": "of",
+      "new": "from",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 4,
+      "old": "of",
+      "new": "on",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 4,
+      "old": "of",
+      "new": "within",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 4,
+      "old": "of",
+      "new": "behind",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 4,
+      "old": "of",
+      "new": "or",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 4,
+      "old": "of",
+      "new": "throughout",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 4,
+      "old": "of",
+      "new": "including",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 5,
+      "old": "the",
+      "new": "his",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 5,
+      "old": "the",
+      "new": "all",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 5,
+      "old": "the",
+      "new": "any",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 5,
+      "old": "the",
+      "new": "each",
+      "acc": 0.765625,
+      "delta": -0.203125,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 5,
+      "old": "the",
+      "new": "its",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 5,
+      "old": "the",
+      "new": "comments",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 5,
+      "old": "the",
+      "new": "some",
+      "acc": 0.8125,
+      "delta": -0.15625,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 5,
+      "old": "the",
+      "new": "her",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 6,
+      "old": "following",
+      "new": "editorial",
+      "acc": 0.765625,
+      "delta": -0.203125,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 6,
+      "old": "following",
+      "new": "opening",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 6,
+      "old": "following",
+      "new": "whole",
+      "acc": 0.875,
+      "delta": -0.09375,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 6,
+      "old": "following",
+      "new": "published",
+      "acc": 0.84375,
+      "delta": -0.125,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 6,
+      "old": "following",
+      "new": "accompanying",
+      "acc": 0.875,
+      "delta": -0.09375,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 6,
+      "old": "following",
+      "new": "article",
+      "acc": 0.84375,
+      "delta": -0.125,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 6,
+      "old": "following",
+      "new": "online",
+      "acc": 0.84375,
+      "delta": -0.125,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 6,
+      "old": "following",
+      "new": "news",
+      "acc": 0.65625,
+      "delta": -0.3125,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 7,
+      "old": "text",
+      "new": "and",
+      "acc": 0.875,
+      "delta": -0.09375,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 7,
+      "old": "text",
+      "new": "comment",
+      "acc": 0.96875,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 7,
+      "old": "text",
+      "new": "is",
+      "acc": 0.921875,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 7,
+      "old": "text",
+      "new": "paragraphs",
+      "acc": 0.796875,
+      "delta": -0.171875,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 7,
+      "old": "text",
+      "new": "commentary",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 7,
+      "old": "text",
+      "new": "stories",
+      "acc": 0.703125,
+      "delta": -0.265625,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 7,
+      "old": "text",
+      "new": "sections",
+      "acc": 0.859375,
+      "delta": -0.109375,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 7,
+      "old": "text",
+      "new": "as",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 8,
+      "old": "both",
+      "new": "is",
+      "acc": 0.953125,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 8,
+      "old": "both",
+      "new": "becoming",
+      "acc": 0.828125,
+      "delta": -0.140625,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 8,
+      "old": "both",
+      "new": "was",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 8,
+      "old": "both",
+      "new": "be",
+      "acc": 0.90625,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 8,
+      "old": "both",
+      "new": "were",
+      "acc": 0.9375,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 8,
+      "old": "both",
+      "new": "between",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 8,
+      "old": "both",
+      "new": "the",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 8,
+      "old": "both",
+      "new": "including",
+      "acc": 0.890625,
+      "delta": -0.078125,
+      "accepted": false
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "config": {
+    "model": "phi4",
+    "mlm_model": "roberta-base",
+    "shots": 8,
+    "feedback_size": 6,
+    "eval_size": 8,
+    "prompt_len": 4,
+    "top_k": 5,
+    "iters": 2,
+    "init": "neutral",
+    "seed": 42,
+    "out": "client_prompt.json",
+    "mock": false
+  },
+  "seed_prompt": [
+    "the",
+    "the",
+    "the",
+    "the"
+  ],
+  "optimized_prompt": [
+    "the",
+    "the",
+    "the",
+    "the"
+  ],
+  "feedback_init_acc": 0.8333333333333334,
+  "feedback_best_acc": 0.8333333333333334,
+  "eval_baseline_acc": 0.5,
+  "eval_optimized_acc": 0.5,
+  "llm_calls": 82,
+  "history": [
+    {
+      "iter": 1,
+      "pos": 0,
+      "candidate": "in",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "in the the the"
+    },
+    {
+      "iter": 1,
+      "pos": 0,
+      "candidate": "on",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "on the the the"
+    },
+    {
+      "iter": 1,
+      "pos": 0,
+      "candidate": "and",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "and the the the"
+    },
+    {
+      "iter": 1,
+      "pos": 0,
+      "candidate": "of",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "of the the the"
+    },
+    {
+      "iter": 1,
+      "pos": 0,
+      "candidate": "about",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "about the the the"
+    },
+    {
+      "iter": 2,
+      "pos": 1,
+      "candidate": "of",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "the of the the"
+    },
+    {
+      "iter": 2,
+      "pos": 1,
+      "candidate": "and",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "the and the the"
+    },
+    {
+      "iter": 2,
+      "pos": 1,
+      "candidate": "world",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "the world the the"
+    },
+    {
+      "iter": 2,
+      "pos": 1,
+      "candidate": "to",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "the to the the"
+    },
+    {
+      "iter": 2,
+      "pos": 1,
+      "candidate": "in",
+      "acc": 0.8333333333333334,
+      "accepted": false,
+      "best_acc": 0.8333333333333334,
+      "prompt": "the in the the"
+    }
+  ]
+}
