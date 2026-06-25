@@ -1,0 +1,367 @@
+{
+  "config": {
+    "task": "sst2",
+    "provider": "navigator",
+    "model": "llama-3.1-8b-instruct",
+    "mlm_model": "roberta-large",
+    "max_tokens": 16,
+    "clients": 10,
+    "alpha": 0.5,
+    "rounds": 3,
+    "aggregator": "dbscan",
+    "min_samples": 2,
+    "shots": 16,
+    "feedback_pool": 160,
+    "dg_size": 16,
+    "eval_size": 200,
+    "top_k": 5,
+    "max_iters": 12,
+    "concurrency": 4,
+    "init": "task",
+    "seed_prompt": "determine whether the tone of the following text is positive and negative",
+    "bare": true,
+    "prompt_len": 8,
+    "seed": 42,
+    "out": "federated_sst2_10client.json",
+    "resume": true,
+    "mock": false
+  },
+  "init_prompt": [
+    "determine",
+    "whether",
+    "the",
+    "tone",
+    "of",
+    "the",
+    "following",
+    "text",
+    "is",
+    "positive",
+    "and",
+    "negative"
+  ],
+  "final_global_prompt": [
+    "whether",
+    "not",
+    "that",
+    "is",
+    "means",
+    "each",
+    "tone",
+    "of",
+    "the",
+    "following",
+    "text",
+    "positive",
+    "derogatory",
+    "negative"
+  ],
+  "init_eval": 0.905,
+  "final_eval": 0.935,
+  "rounds": [
+    {
+      "round": 1,
+      "global_prompt": "determine whether that where each tone of the following text is positive not and derogatory negative",
+      "global_eval_acc": 0.935,
+      "clients": [
+        {
+          "client": 0,
+          "n_local": 3,
+          "local_acc": [
+            0.842,
+            0.947
+          ],
+          "prompt": "determine whether the tone of the following text is positive not derogatory"
+        },
+        {
+          "client": 1,
+          "n_local": 40,
+          "local_acc": [
+            0.857,
+            0.946
+          ],
+          "prompt": "determine that the tone of the following text is positive versus negative"
+        },
+        {
+          "client": 2,
+          "n_local": 28,
+          "local_acc": [
+            0.818,
+            0.932
+          ],
+          "prompt": "determine that each tone of the following text is positive not negative"
+        },
+        {
+          "client": 3,
+          "n_local": 11,
+          "local_acc": [
+            0.815,
+            0.963
+          ],
+          "prompt": "determine where each tone on the following text is positive and negative"
+        },
+        {
+          "client": 4,
+          "n_local": 24,
+          "local_acc": [
+            0.925,
+            0.975
+          ],
+          "prompt": "determine whether the tone of the following text is positive not derogatory"
+        },
+        {
+          "client": 5,
+          "n_local": 7,
+          "local_acc": [
+            0.783,
+            0.913
+          ],
+          "prompt": "determine that each tone of the following text is positive and negative"
+        },
+        {
+          "client": 6,
+          "n_local": 19,
+          "local_acc": [
+            0.743,
+            0.914
+          ],
+          "prompt": "determine that each tone of the following text represents positive not negative"
+        },
+        {
+          "client": 7,
+          "n_local": 18,
+          "local_acc": [
+            0.824,
+            0.971
+          ],
+          "prompt": "determine where the meaning of the following text between positive and negative"
+        },
+        {
+          "client": 8,
+          "n_local": 4,
+          "local_acc": [
+            0.85,
+            0.95
+          ],
+          "prompt": "determine whether the tone of the following text is positive not derogatory"
+        },
+        {
+          "client": 9,
+          "n_local": 6,
+          "local_acc": [
+            0.864,
+            0.955
+          ],
+          "prompt": "determine whether the tone of the following text is positive not derogatory"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "global_prompt": "and or whether not that is means each tone of the following text positive derogatory negative",
+      "global_eval_acc": 0.935,
+      "clients": [
+        {
+          "client": 0,
+          "n_local": 3,
+          "local_acc": [
+            0.842,
+            1.0
+          ],
+          "prompt": "and whether that means each tone of the following text is positive not and derogatory negative"
+        },
+        {
+          "client": 1,
+          "n_local": 40,
+          "local_acc": [
+            0.911,
+            0.982
+          ],
+          "prompt": "and whether that means each tone for the following text is positive not and derogatory negative"
+        },
+        {
+          "client": 2,
+          "n_local": 28,
+          "local_acc": [
+            0.841,
+            0.909
+          ],
+          "prompt": "or whether that means each tone of the following text is positive not and derogatory negative"
+        },
+        {
+          "client": 3,
+          "n_local": 11,
+          "local_acc": [
+            0.852,
+            1.0
+          ],
+          "prompt": "and whether that means each tone of the following text is positive not and derogatory negative"
+        },
+        {
+          "client": 4,
+          "n_local": 24,
+          "local_acc": [
+            0.925,
+            1.0
+          ],
+          "prompt": "and whether that means each tone of the following text is positive not and derogatory negative"
+        },
+        {
+          "client": 5,
+          "n_local": 7,
+          "local_acc": [
+            0.826,
+            1.0
+          ],
+          "prompt": "and whether that means each tone of the following text is positive not and derogatory negative"
+        },
+        {
+          "client": 6,
+          "n_local": 19,
+          "local_acc": [
+            0.8,
+            0.943
+          ],
+          "prompt": "and not is where each tone of the following text is positive not and derogatory negative"
+        },
+        {
+          "client": 7,
+          "n_local": 18,
+          "local_acc": [
+            0.882,
+            0.971
+          ],
+          "prompt": "or whether that is each tone of the following text is positive not and derogatory negative"
+        },
+        {
+          "client": 8,
+          "n_local": 4,
+          "local_acc": [
+            0.85,
+            1.0
+          ],
+          "prompt": "and whether that means each tone of the following text is positive not and derogatory negative"
+        },
+        {
+          "client": 9,
+          "n_local": 6,
+          "local_acc": [
+            0.864,
+            1.0
+          ],
+          "prompt": "and whether that means each tone of the following text is positive not and derogatory negative"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "global_prompt": "whether not that is means each tone of the following text positive derogatory negative",
+      "global_eval_acc": 0.935,
+      "clients": [
+        {
+          "client": 0,
+          "n_local": 3,
+          "local_acc": [
+            0.842,
+            1.0
+          ],
+          "prompt": "whether negative whether not that is means each tone of the following text positive derogatory negative"
+        },
+        {
+          "client": 1,
+          "n_local": 40,
+          "local_acc": [
+            0.875,
+            0.982
+          ],
+          "prompt": "whether negative whether not that is means each tone of the following text positive derogatory negative"
+        },
+        {
+          "client": 2,
+          "n_local": 28,
+          "local_acc": [
+            0.818,
+            0.932
+          ],
+          "prompt": "however or whether not as is to each tone of the following text positive derogatory negative"
+        },
+        {
+          "client": 3,
+          "n_local": 11,
+          "local_acc": [
+            0.852,
+            1.0
+          ],
+          "prompt": "whether negative whether not that is means each tone of the following text positive derogatory negative"
+        },
+        {
+          "client": 4,
+          "n_local": 24,
+          "local_acc": [
+            0.925,
+            1.0
+          ],
+          "prompt": "whether negative whether not that is means each tone of the following text positive derogatory negative"
+        },
+        {
+          "client": 5,
+          "n_local": 7,
+          "local_acc": [
+            0.87,
+            1.0
+          ],
+          "prompt": "whether negative whether not that is means each tone of the following text positive derogatory negative"
+        },
+        {
+          "client": 6,
+          "n_local": 19,
+          "local_acc": [
+            0.771,
+            0.971
+          ],
+          "prompt": "whether negative but note that is means each tone of the following text positive derogatory negative"
+        },
+        {
+          "client": 7,
+          "n_local": 18,
+          "local_acc": [
+            0.882,
+            1.0
+          ],
+          "prompt": "whether negative whether derogatory that is means the tone of the following text positive derogatory negative"
+        },
+        {
+          "client": 8,
+          "n_local": 4,
+          "local_acc": [
+            0.85,
+            1.0
+          ],
+          "prompt": "whether negative whether not that is means each tone of the following text positive derogatory negative"
+        },
+        {
+          "client": 9,
+          "n_local": 6,
+          "local_acc": [
+            0.864,
+            1.0
+          ],
+          "prompt": "whether negative whether not that is means each tone of the following text positive derogatory negative"
+        }
+      ]
+    }
+  ],
+  "client_sizes": [
+    3,
+    40,
+    28,
+    11,
+    24,
+    7,
+    19,
+    18,
+    4,
+    6
+  ],
+  "llm_calls": 59360
+}

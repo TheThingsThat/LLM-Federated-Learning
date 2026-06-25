@@ -18,7 +18,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+import tempfile
 import time
 
 from feddtpt.black_box_llm import BlackBoxLLM
@@ -59,8 +61,102 @@ def parse_args():
     p.add_argument("--prompt-len", type=int, default=8)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--out", default="federated_result.json")
+    p.add_argument("--resume", action="store_true",
+                   help="continue from an existing --out checkpoint (skips completed rounds)")
     p.add_argument("--mock", action="store_true")
     return p.parse_args()
+
+
+# -- checkpoint I/O (kept here so federated.run_federated stays I/O-free) ------
+# Config keys that do NOT affect the computation, so a mismatch is allowed when
+# resuming (out path, parallelism, the target round count, and resume itself).
+_RESUME_IGNORE_KEYS = {"out", "concurrency", "rounds", "resume"}
+
+
+def _result_dict(args, result, client_sizes, llm_calls):
+    """The on-disk schema -- identical for per-round checkpoints and the final save."""
+    return {
+        "config": vars(args),
+        "init_prompt": result.init_prompt,
+        "final_global_prompt": result.global_prompt,
+        "init_eval": result.init_eval,
+        "final_eval": result.final_eval,
+        "rounds": result.rounds,
+        "client_sizes": client_sizes,
+        "llm_calls": llm_calls,
+    }
+
+
+def _atomic_write_json(path, obj):
+    """Write JSON atomically (temp file + os.replace) so a mid-write kill never
+    leaves a half-written, unparseable checkpoint."""
+    d = os.path.dirname(os.path.abspath(path)) or "."
+    fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(obj, f, indent=2)
+        os.replace(tmp, path)          # atomic on Windows + POSIX
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+
+
+def _load_resume(args):
+    """Load + validate a checkpoint for --resume.
+
+    Returns (resume_state, prior_llm_calls, completed_rounds). Always aborts with a
+    clean SystemExit (never a raw traceback) when the checkpoint is missing/corrupt
+    or a config change would make continuation meaningless, so we never silently
+    splice an incompatible -- or unparseable -- run onto an old checkpoint.
+    """
+    try:
+        with open(args.out) as f:
+            prev = json.load(f)
+        prev_cfg = prev.get("config", {})
+        resume_state = {
+            "init_prompt": prev["init_prompt"],
+            "init_eval": prev["init_eval"],
+            "global_prompt": prev["final_global_prompt"],
+            "rounds": prev["rounds"],
+        }
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise SystemExit(
+            f"[resume] cannot read checkpoint {args.out}: {e!r}. It is missing, corrupt, "
+            f"or not a federated result file; match it or pick a fresh --out."
+        )
+
+    # Round history must be dense (1..N): we continue from len()+1, so a gappy or
+    # reordered list would mislabel/collide round numbers.
+    nums = [r.get("round") for r in resume_state["rounds"]]
+    if nums != list(range(1, len(nums) + 1)):
+        raise SystemExit(
+            f"[resume] checkpoint {args.out} has non-contiguous round numbers {nums}; "
+            f"refusing to resume an inconsistent history."
+        )
+
+    # Compare only keys present in BOTH configs (minus result-irrelevant ones). A
+    # checkpoint that predates a flag (older schema, e.g. no 'aggregator') still
+    # resumes; a genuinely changed value (seed, task, clients, model, ...) aborts.
+    # One-sided keys are surfaced as a note, not a fatal -- drift stays visible
+    # without false aborts. Using set-intersection also avoids .get()'s None for an
+    # absent key colliding with a legitimately-None value (e.g. --model default).
+    cur_cfg = vars(args)
+    shared = (set(prev_cfg) & set(cur_cfg)) - _RESUME_IGNORE_KEYS
+    mismatches = [(k, prev_cfg[k], cur_cfg[k]) for k in sorted(shared) if prev_cfg[k] != cur_cfg[k]]
+    if mismatches:
+        detail = "; ".join(f"{k}: checkpoint={pv!r} now={cv!r}" for k, pv, cv in mismatches)
+        raise SystemExit(
+            f"[resume] config mismatch vs {args.out}: {detail}\n"
+            f"Refusing to resume an incompatible run. Match the flags, or pick a fresh --out."
+        )
+    only_prev = sorted((set(prev_cfg) - set(cur_cfg)) - _RESUME_IGNORE_KEYS)
+    only_cur = sorted((set(cur_cfg) - set(prev_cfg)) - _RESUME_IGNORE_KEYS)
+    if only_prev or only_cur:
+        print(f"[resume] note: config keys only in checkpoint={only_prev}, only in this "
+              f"run={only_cur} (tolerated; current values used).")
+
+    return resume_state, prev.get("llm_calls", 0), len(resume_state["rounds"])
 
 
 def main():
@@ -70,6 +166,29 @@ def main():
         pass
     args = parse_args()
     t0 = time.time()
+
+    # -- resume bookkeeping (validate the checkpoint before any expensive setup) --
+    resume_state, base_calls = None, 0
+    if args.resume:
+        if os.path.exists(args.out):
+            resume_state, base_calls, completed = _load_resume(args)
+            print(f"[resume] {args.out}: {completed} completed round(s), "
+                  f"prior llm_calls={base_calls}, target rounds={args.rounds}.")
+            if completed >= args.rounds:
+                rl = resume_state["rounds"]
+                fe = rl[-1]["global_eval_acc"] if rl else resume_state["init_eval"]
+                print("\n" + "=" * 64)
+                print(f"Init global prompt : {' '.join(resume_state['init_prompt'])!r}")
+                print(f"Final global prompt: {' '.join(resume_state['global_prompt'])!r}")
+                print(f"Global eval acc    : {resume_state['init_eval']:.3f} (round 0) "
+                      f"-> {fe:.3f} (round {completed})")
+                print("Per-round global eval:",
+                      " -> ".join(f"{rd['global_eval_acc']:.3f}" for rd in rl))
+                print(f"[resume] checkpoint already at/over target ({completed}>={args.rounds}); "
+                      f"nothing to do -> {args.out}")
+                return
+        else:
+            print(f"[resume] no checkpoint at {args.out}; starting fresh.")
 
     task = TASKS[args.task]
     print(f"Loading {task.name.upper()} (verbalizer {task.words}) ...")
@@ -95,6 +214,14 @@ def main():
         init_global = proposer.seed_prompt(args.prompt_len, strategy=args.init)
     print(f"  global P_init ({'BARE' if args.bare else 'scaffolded'}): "
           f"{' '.join(init_global)!r} [{len(init_global)} tokens]")
+    # Guard against splicing onto a different start: a stale checkpoint or a changed
+    # environment (e.g. MLM-derived init prompt) can match all flags yet differ here.
+    if resume_state is not None and list(resume_state["init_prompt"]) != list(init_global):
+        raise SystemExit(
+            f"[resume] checkpoint init_prompt {resume_state['init_prompt']} != recomputed "
+            f"{list(init_global)}. The seed/init prompt or environment changed; refusing to "
+            f"splice new rounds onto a different starting prompt."
+        )
 
     llm = BlackBoxLLM(model=args.model, provider=args.provider,
                       mock=(True if args.mock else None), max_tokens=args.max_tokens)
@@ -102,13 +229,24 @@ def main():
     print(f"  LLM: provider={args.provider} model={llm.model} concurrency={concurrency}")
     evaluator = TaskEvaluator(task, llm, concurrency=concurrency, bare=args.bare)
 
+    client_sizes = [len(c) for c in clients]
+
+    def checkpoint(round_idx, partial):
+        total_calls = base_calls + llm.n_calls
+        _atomic_write_json(args.out, _result_dict(args, partial, client_sizes, total_calls))
+        print(f"  [checkpoint] round {round_idx} saved -> {args.out} "
+              f"({len(partial.rounds)} round(s) done, llm_calls={total_calls})", flush=True)
+
     print(f"\nRunning {args.rounds} federated rounds over {args.clients} clients ...")
     print(f"  aggregator={args.aggregator} (min_samples={args.min_samples})")
+    if resume_state is not None:
+        print(f"  [resume] continuing from round {len(resume_state['rounds']) + 1}")
     result = run_federated(
         evaluator, proposer, init_global, clients, eval_set,
         rounds=args.rounds, top_k=args.top_k, max_iters=args.max_iters,
         shared_dg=dg if args.dg_size else None,
         aggregator=args.aggregator, min_samples=args.min_samples, verbose=True,
+        on_round_end=checkpoint, resume_state=resume_state,
     )
 
     print("\n" + "=" * 64)
@@ -116,19 +254,10 @@ def main():
     print(f"Final global prompt: {' '.join(result.global_prompt)!r}")
     print(f"Global eval acc    : {result.init_eval:.3f} (round 0) -> {result.final_eval:.3f} (round {args.rounds})")
     print("Per-round global eval:", " -> ".join(f"{rd['global_eval_acc']:.3f}" for rd in result.rounds))
-    print(f"LLM calls: {llm.n_calls}   time: {time.time()-t0:.0f}s")
+    total_calls = base_calls + llm.n_calls
+    print(f"LLM calls: {total_calls} (this run: {llm.n_calls})   time: {time.time()-t0:.0f}s")
 
-    with open(args.out, "w") as f:
-        json.dump({
-            "config": vars(args),
-            "init_prompt": result.init_prompt,
-            "final_global_prompt": result.global_prompt,
-            "init_eval": result.init_eval,
-            "final_eval": result.final_eval,
-            "rounds": result.rounds,
-            "client_sizes": [len(c) for c in clients],
-            "llm_calls": llm.n_calls,
-        }, f, indent=2)
+    _atomic_write_json(args.out, _result_dict(args, result, client_sizes, total_calls))
     print(f"Saved -> {args.out}")
 
 

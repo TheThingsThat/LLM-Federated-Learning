@@ -114,7 +114,20 @@ def run_federated(
     aggregator: str = "dbscan",
     min_samples: int = 2,
     verbose: bool = True,
+    on_round_end: Callable[[int, "FederatedResult"], None] | None = None,
+    resume_state: dict | None = None,
 ) -> FederatedResult:
+    """Run R federated rounds; optionally checkpoint and/or resume.
+
+    on_round_end(round_index, partial_result): called after the baseline eval
+        (round_index=0) and after each completed round with a FederatedResult
+        snapshot. The caller persists it (run_federated stays I/O-free).
+    resume_state: a dict {init_prompt, init_eval, global_prompt, rounds} from a
+        prior checkpoint. When given, the round-0 baseline is NOT recomputed and
+        the loop continues from the first not-yet-completed round. A resume whose
+        completed rounds already reach `rounds` is a no-op (returns the restored
+        result), so resuming is idempotent.
+    """
     def log(msg):
         if verbose:
             print(msg, flush=True)
@@ -128,12 +141,35 @@ def run_federated(
             log("         [aggregate] DBSCAN emptied prompt -> falling back to attention")
         return aggregate_prompts(client_prompts, proposer.embed_token)
 
-    global_prompt = list(init_global)
-    init_eval = evaluator.accuracy(global_prompt, eval_set)
-    log(f"[round 0] global eval acc = {init_eval:.3f}  P={' '.join(global_prompt)!r}")
+    def snapshot(global_prompt, init_prompt, init_eval, history):
+        return FederatedResult(
+            init_prompt=list(init_prompt),
+            global_prompt=list(global_prompt),
+            init_eval=init_eval,
+            final_eval=history[-1]["global_eval_acc"] if history else init_eval,
+            rounds=[dict(h) for h in history],
+        )
 
-    history = []
-    for r in range(1, rounds + 1):
+    if resume_state:
+        init_prompt = list(resume_state["init_prompt"])
+        init_eval = resume_state["init_eval"]
+        global_prompt = list(resume_state["global_prompt"])
+        history = [dict(h) for h in resume_state["rounds"]]
+        done = len(history)
+        restored = history[-1]["global_eval_acc"] if history else init_eval
+        log(f"[resume] restored {done} completed round(s); "
+            f"global eval acc = {restored:.3f}  P={' '.join(global_prompt)!r}")
+    else:
+        init_prompt = list(init_global)
+        global_prompt = list(init_global)
+        init_eval = evaluator.accuracy(global_prompt, eval_set)
+        history = []
+        done = 0
+        log(f"[round 0] global eval acc = {init_eval:.3f}  P={' '.join(global_prompt)!r}")
+        if on_round_end:
+            on_round_end(0, snapshot(global_prompt, init_prompt, init_eval, history))
+
+    for r in range(done + 1, rounds + 1):
         client_prompts, client_info = [], []
         for cid, fb in enumerate(client_feedback_sets):
             # client accuracy signal = its non-iid data (+ shared balanced D_g)
@@ -154,9 +190,11 @@ def run_federated(
             f"global eval acc = {acc:.3f}  P={' '.join(global_prompt)!r}")
         history.append({"round": r, "global_prompt": " ".join(global_prompt),
                         "global_eval_acc": acc, "clients": client_info})
+        if on_round_end:
+            on_round_end(r, snapshot(global_prompt, init_prompt, init_eval, history))
 
     return FederatedResult(
-        init_prompt=list(init_global),
+        init_prompt=list(init_prompt),
         global_prompt=global_prompt,
         init_eval=init_eval,
         final_eval=history[-1]["global_eval_acc"] if history else init_eval,

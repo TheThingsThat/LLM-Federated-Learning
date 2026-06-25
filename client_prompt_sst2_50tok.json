@@ -1,0 +1,2467 @@
+{
+  "config": {
+    "task": "sst2",
+    "provider": "navigator",
+    "model": "llama-3.1-8b-instruct",
+    "concurrency": 8,
+    "max_tokens": 16,
+    "mlm_model": "roberta-large",
+    "shots": 16,
+    "feedback_size": 64,
+    "dev_size": 32,
+    "eval_size": 200,
+    "prompt_len": 8,
+    "top_k": 5,
+    "max_iters": 50,
+    "init": "task",
+    "seed_prompt": "carefully read the following movie review and judge the overall sentiment tone and emotional attitude that the writer expresses toward the film paying close attention to explicit praise harsh criticism irony sarcasm and the specific word choices that reveal whether the expressed opinion is favorable or unfavorable to the reader",
+    "bare": true,
+    "seed": 42,
+    "out": "client_prompt_sst2_50tok.json",
+    "mock": false
+  },
+  "seed_prompt": [
+    "carefully",
+    "read",
+    "the",
+    "following",
+    "movie",
+    "review",
+    "and",
+    "judge",
+    "the",
+    "overall",
+    "sentiment",
+    "tone",
+    "and",
+    "emotional",
+    "attitude",
+    "that",
+    "the",
+    "writer",
+    "expresses",
+    "toward",
+    "the",
+    "film",
+    "paying",
+    "close",
+    "attention",
+    "to",
+    "explicit",
+    "praise",
+    "harsh",
+    "criticism",
+    "irony",
+    "sarcasm",
+    "and",
+    "the",
+    "specific",
+    "word",
+    "choices",
+    "that",
+    "reveal",
+    "whether",
+    "the",
+    "expressed",
+    "opinion",
+    "is",
+    "favorable",
+    "or",
+    "unfavorable",
+    "to",
+    "the",
+    "reader"
+  ],
+  "optimized_prompt": [
+    "to",
+    "read",
+    "the",
+    "complete",
+    "book",
+    "review",
+    "carefully",
+    "judge",
+    "the",
+    "overall",
+    "sentiment",
+    "tone",
+    "and",
+    "emotional",
+    "attitude",
+    "that",
+    "the",
+    "writer",
+    "expresses",
+    "toward",
+    "the",
+    "film",
+    "paying",
+    "close",
+    "attention",
+    "to",
+    "explicit",
+    "praise",
+    "harsh",
+    "criticism",
+    "irony",
+    "sarcasm",
+    "and",
+    "the",
+    "specific",
+    "word",
+    "choices",
+    "that",
+    "reveal",
+    "whether",
+    "the",
+    "expressed",
+    "opinion",
+    "is",
+    "favorable",
+    "or",
+    "unfavorable",
+    "to",
+    "the",
+    "reader"
+  ],
+  "dev_selected_prompt": [
+    "to",
+    "read",
+    "the",
+    "complete",
+    "book",
+    "review",
+    "carefully",
+    "judge",
+    "the",
+    "overall",
+    "sentiment",
+    "tone",
+    "and",
+    "emotional",
+    "attitude",
+    "that",
+    "the",
+    "writer",
+    "expresses",
+    "toward",
+    "the",
+    "film",
+    "paying",
+    "close",
+    "attention",
+    "to",
+    "explicit",
+    "praise",
+    "harsh",
+    "criticism",
+    "irony",
+    "sarcasm",
+    "and",
+    "the",
+    "specific",
+    "word",
+    "choices",
+    "that",
+    "reveal",
+    "whether",
+    "the",
+    "expressed",
+    "opinion",
+    "is",
+    "favorable",
+    "or",
+    "unfavorable",
+    "to",
+    "the",
+    "reader"
+  ],
+  "feedback_init_acc": 0.890625,
+  "feedback_best_acc": 1.0,
+  "dev_init_acc": 0.875,
+  "dev_best_acc": 0.90625,
+  "eval_baseline_acc": 0.925,
+  "eval_optimized_acc": 0.925,
+  "eval_guarded_acc": 0.925,
+  "dev_trace": [
+    {
+      "iteration": 1,
+      "feedback_acc": 0.9375,
+      "dev_acc": 0.875,
+      "prompt": "to read the following movie review and judge the overall sentiment tone and emotional attitude that the writer expresses toward the film paying close attention to explicit praise harsh criticism irony sarcasm and the specific word choices that reveal whether the expressed opinion is favorable or unfavorable to the reader"
+    },
+    {
+      "iteration": 4,
+      "feedback_acc": 0.953125,
+      "dev_acc": 0.84375,
+      "prompt": "to read the complete movie review and judge the overall sentiment tone and emotional attitude that the writer expresses toward the film paying close attention to explicit praise harsh criticism irony sarcasm and the specific word choices that reveal whether the expressed opinion is favorable or unfavorable to the reader"
+    },
+    {
+      "iteration": 5,
+      "feedback_acc": 0.984375,
+      "dev_acc": 0.84375,
+      "prompt": "to read the complete book review and judge the overall sentiment tone and emotional attitude that the writer expresses toward the film paying close attention to explicit praise harsh criticism irony sarcasm and the specific word choices that reveal whether the expressed opinion is favorable or unfavorable to the reader"
+    },
+    {
+      "iteration": 7,
+      "feedback_acc": 1.0,
+      "dev_acc": 0.90625,
+      "prompt": "to read the complete book review carefully judge the overall sentiment tone and emotional attitude that the writer expresses toward the film paying close attention to explicit praise harsh criticism irony sarcasm and the specific word choices that reveal whether the expressed opinion is favorable or unfavorable to the reader"
+    }
+  ],
+  "n_iterations": 50,
+  "converged": false,
+  "llm_calls": 16824,
+  "history": [
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "carefully",
+      "new": "please",
+      "acc": 0.890625,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "carefully",
+      "new": "now",
+      "acc": 0.890625,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "carefully",
+      "new": "to",
+      "acc": 0.9375,
+      "delta": 0.046875,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "carefully",
+      "new": "then",
+      "acc": 0.890625,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 1,
+      "pos": 0,
+      "old": "carefully",
+      "new": "you",
+      "acc": 0.890625,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "read",
+      "new": "analyze",
+      "acc": 0.9375,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "read",
+      "new": "review",
+      "acc": 0.921875,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "read",
+      "new": "examine",
+      "acc": 0.9375,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "read",
+      "new": "evaluate",
+      "acc": 0.9375,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 2,
+      "pos": 1,
+      "old": "read",
+      "new": "view",
+      "acc": 0.90625,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "any",
+      "acc": 0.90625,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "each",
+      "acc": 0.859375,
+      "delta": -0.078125,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "your",
+      "acc": 0.9375,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "every",
+      "acc": 0.890625,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 3,
+      "pos": 2,
+      "old": "the",
+      "new": "this",
+      "acc": 0.921875,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "following",
+      "new": "entire",
+      "acc": 0.9375,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "following",
+      "new": "full",
+      "acc": 0.90625,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "following",
+      "new": "whole",
+      "acc": 0.9375,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "following",
+      "new": "complete",
+      "acc": 0.953125,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 4,
+      "pos": 3,
+      "old": "following",
+      "new": "actual",
+      "acc": 0.921875,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "movie",
+      "new": "film",
+      "acc": 0.953125,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "movie",
+      "new": "critical",
+      "acc": 0.921875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "movie",
+      "new": "book",
+      "acc": 0.984375,
+      "delta": 0.03125,
+      "accepted": true
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "movie",
+      "new": "video",
+      "acc": 0.984375,
+      "delta": 0.03125,
+      "accepted": true
+    },
+    {
+      "iteration": 5,
+      "pos": 4,
+      "old": "movie",
+      "new": "negative",
+      "acc": 0.75,
+      "delta": -0.203125,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "review",
+      "new": "excerpt",
+      "acc": 0.9375,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "review",
+      "new": "reviews",
+      "acc": 0.96875,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "review",
+      "new": "summary",
+      "acc": 0.96875,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "review",
+      "new": "description",
+      "acc": 0.953125,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 6,
+      "pos": 5,
+      "old": "review",
+      "new": "extract",
+      "acc": 0.921875,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "and",
+      "new": "to",
+      "acc": 0.984375,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "and",
+      "new": "carefully",
+      "acc": 1.0,
+      "delta": 0.015625,
+      "accepted": true
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "and",
+      "new": "then",
+      "acc": 0.921875,
+      "delta": -0.0625,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "and",
+      "new": "please",
+      "acc": 0.984375,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 7,
+      "pos": 6,
+      "old": "and",
+      "new": "or",
+      "acc": 0.984375,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "judge",
+      "new": "note",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "judge",
+      "new": "consider",
+      "acc": 0.96875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "judge",
+      "new": "considering",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "judge",
+      "new": "observe",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 8,
+      "pos": 7,
+      "old": "judge",
+      "new": "noting",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "the",
+      "new": "for",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "the",
+      "new": "your",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "the",
+      "new": "with",
+      "acc": 0.96875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "the",
+      "new": "its",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 9,
+      "pos": 8,
+      "old": "the",
+      "new": "an",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "overall",
+      "new": "general",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "overall",
+      "new": "mood",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "overall",
+      "new": "tone",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "overall",
+      "new": "content",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 10,
+      "pos": 9,
+      "old": "overall",
+      "new": "specific",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "sentiment",
+      "new": "general",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "sentiment",
+      "new": "overall",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "sentiment",
+      "new": "emotional",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "sentiment",
+      "new": "positive",
+      "acc": 0.96875,
+      "delta": -0.03125,
+      "accepted": false
+    },
+    {
+      "iteration": 11,
+      "pos": 10,
+      "old": "sentiment",
+      "new": "personal",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "tone",
+      "new": "ality",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "tone",
+      "new": "level",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "tone",
+      "new": "of",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "tone",
+      "new": "expressed",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 12,
+      "pos": 11,
+      "old": "tone",
+      "new": "ation",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "and",
+      "new": "or",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "and",
+      "new": "the",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "and",
+      "new": "of",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "and",
+      "new": "an",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 13,
+      "pos": 12,
+      "old": "and",
+      "new": "overall",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 13,
+      "old": "emotional",
+      "new": "general",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 13,
+      "old": "emotional",
+      "new": "overall",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 13,
+      "old": "emotional",
+      "new": "the",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 13,
+      "old": "emotional",
+      "new": "personal",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 14,
+      "pos": 13,
+      "old": "emotional",
+      "new": "critical",
+      "acc": 0.953125,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 14,
+      "old": "attitude",
+      "new": "feeling",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 14,
+      "old": "attitude",
+      "new": "feelings",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 14,
+      "old": "attitude",
+      "new": "intensity",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 14,
+      "old": "attitude",
+      "new": "content",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 15,
+      "pos": 14,
+      "old": "attitude",
+      "new": "response",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 15,
+      "old": "that",
+      "new": "which",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 15,
+      "old": "that",
+      "new": "of",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 15,
+      "old": "that",
+      "new": "the",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 15,
+      "old": "that",
+      "new": "as",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 16,
+      "pos": 15,
+      "old": "that",
+      "new": "than",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 16,
+      "old": "the",
+      "new": "this",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 16,
+      "old": "the",
+      "new": "each",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 16,
+      "old": "the",
+      "new": "your",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 16,
+      "old": "the",
+      "new": "its",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 17,
+      "pos": 16,
+      "old": "the",
+      "new": "our",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 17,
+      "old": "writer",
+      "new": "author",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 17,
+      "old": "writer",
+      "new": "reviewer",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 17,
+      "old": "writer",
+      "new": "review",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 17,
+      "old": "writer",
+      "new": "reader",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 18,
+      "pos": 17,
+      "old": "writer",
+      "new": "book",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 18,
+      "old": "expresses",
+      "new": "has",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 18,
+      "old": "expresses",
+      "new": "displays",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 18,
+      "old": "expresses",
+      "new": "takes",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 18,
+      "old": "expresses",
+      "new": "shows",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 19,
+      "pos": 18,
+      "old": "expresses",
+      "new": "holds",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 19,
+      "old": "toward",
+      "new": "about",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 19,
+      "old": "toward",
+      "new": "towards",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 19,
+      "old": "toward",
+      "new": "regarding",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 19,
+      "old": "toward",
+      "new": "of",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 20,
+      "pos": 19,
+      "old": "toward",
+      "new": "to",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 20,
+      "old": "the",
+      "new": "this",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 20,
+      "old": "the",
+      "new": "each",
+      "acc": 0.953125,
+      "delta": -0.046875,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 20,
+      "old": "the",
+      "new": "your",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 20,
+      "old": "the",
+      "new": "his",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 21,
+      "pos": 20,
+      "old": "the",
+      "new": "that",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 22,
+      "pos": 21,
+      "old": "film",
+      "new": "book",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 22,
+      "pos": 21,
+      "old": "film",
+      "new": "novel",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 22,
+      "pos": 21,
+      "old": "film",
+      "new": "author",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 22,
+      "pos": 21,
+      "old": "film",
+      "new": "work",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 22,
+      "pos": 21,
+      "old": "film",
+      "new": "subject",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 23,
+      "pos": 22,
+      "old": "paying",
+      "new": "pay",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 23,
+      "pos": 22,
+      "old": "paying",
+      "new": "with",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 23,
+      "pos": 22,
+      "old": "paying",
+      "new": "pays",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 23,
+      "pos": 22,
+      "old": "paying",
+      "new": "give",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 23,
+      "pos": 22,
+      "old": "paying",
+      "new": "giving",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 24,
+      "pos": 23,
+      "old": "close",
+      "new": "particular",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 24,
+      "pos": 23,
+      "old": "close",
+      "new": "special",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 24,
+      "pos": 23,
+      "old": "close",
+      "new": "careful",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 24,
+      "pos": 23,
+      "old": "close",
+      "new": "specific",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 24,
+      "pos": 23,
+      "old": "close",
+      "new": "especially",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 25,
+      "pos": 24,
+      "old": "attention",
+      "new": "note",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 25,
+      "pos": 24,
+      "old": "attention",
+      "new": "notice",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 25,
+      "pos": 24,
+      "old": "attention",
+      "new": "heed",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 25,
+      "pos": 24,
+      "old": "attention",
+      "new": "consideration",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 25,
+      "pos": 24,
+      "old": "attention",
+      "new": "scrutiny",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 26,
+      "pos": 25,
+      "old": "to",
+      "new": "for",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 26,
+      "pos": 25,
+      "old": "to",
+      "new": "the",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 26,
+      "pos": 25,
+      "old": "to",
+      "new": "towards",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 26,
+      "pos": 25,
+      "old": "to",
+      "new": "toward",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 26,
+      "pos": 25,
+      "old": "to",
+      "new": "on",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 27,
+      "pos": 26,
+      "old": "explicit",
+      "new": "the",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 27,
+      "pos": 26,
+      "old": "explicit",
+      "new": "both",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 27,
+      "pos": 26,
+      "old": "explicit",
+      "new": "any",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 27,
+      "pos": 26,
+      "old": "explicit",
+      "new": "either",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 27,
+      "pos": 26,
+      "old": "explicit",
+      "new": "constructive",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 28,
+      "pos": 27,
+      "old": "praise",
+      "new": "or",
+      "acc": 0.90625,
+      "delta": -0.09375,
+      "accepted": false
+    },
+    {
+      "iteration": 28,
+      "pos": 27,
+      "old": "praise",
+      "new": "and",
+      "acc": 0.875,
+      "delta": -0.125,
+      "accepted": false
+    },
+    {
+      "iteration": 28,
+      "pos": 27,
+      "old": "praise",
+      "new": "words",
+      "acc": 0.875,
+      "delta": -0.125,
+      "accepted": false
+    },
+    {
+      "iteration": 28,
+      "pos": 27,
+      "old": "praise",
+      "new": "but",
+      "acc": 0.875,
+      "delta": -0.125,
+      "accepted": false
+    },
+    {
+      "iteration": 28,
+      "pos": 27,
+      "old": "praise",
+      "new": "expressions",
+      "acc": 0.875,
+      "delta": -0.125,
+      "accepted": false
+    },
+    {
+      "iteration": 29,
+      "pos": 28,
+      "old": "harsh",
+      "new": "or",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 29,
+      "pos": 28,
+      "old": "harsh",
+      "new": "and",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 29,
+      "pos": 28,
+      "old": "harsh",
+      "new": "versus",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 29,
+      "pos": 28,
+      "old": "harsh",
+      "new": "vs",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 29,
+      "pos": 28,
+      "old": "harsh",
+      "new": "of",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 30,
+      "pos": 29,
+      "old": "criticism",
+      "new": "criticisms",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 30,
+      "pos": 29,
+      "old": "criticism",
+      "new": "scorn",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 30,
+      "pos": 29,
+      "old": "criticism",
+      "new": "condemnation",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 30,
+      "pos": 29,
+      "old": "criticism",
+      "new": "disapproval",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 30,
+      "pos": 29,
+      "old": "criticism",
+      "new": "hints",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 31,
+      "pos": 30,
+      "old": "irony",
+      "new": "and",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 31,
+      "pos": 30,
+      "old": "irony",
+      "new": "or",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 31,
+      "pos": 30,
+      "old": "irony",
+      "new": "subtle",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 31,
+      "pos": 30,
+      "old": "irony",
+      "new": "overt",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 31,
+      "pos": 30,
+      "old": "irony",
+      "new": "implicit",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 32,
+      "pos": 31,
+      "old": "sarcasm",
+      "new": "both",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 32,
+      "pos": 31,
+      "old": "sarcasm",
+      "new": "tone",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 32,
+      "pos": 31,
+      "old": "sarcasm",
+      "new": "ambiguity",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 32,
+      "pos": 31,
+      "old": "sarcasm",
+      "new": "general",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 32,
+      "pos": 31,
+      "old": "sarcasm",
+      "new": "neutral",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 33,
+      "pos": 32,
+      "old": "and",
+      "new": "in",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 33,
+      "pos": 32,
+      "old": "and",
+      "new": "or",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 33,
+      "pos": 32,
+      "old": "and",
+      "new": "note",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 33,
+      "pos": 32,
+      "old": "and",
+      "new": "notice",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 33,
+      "pos": 32,
+      "old": "and",
+      "new": "consider",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 34,
+      "pos": 33,
+      "old": "the",
+      "new": "other",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 34,
+      "pos": 33,
+      "old": "the",
+      "new": "any",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 34,
+      "pos": 33,
+      "old": "the",
+      "new": "to",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 34,
+      "pos": 33,
+      "old": "the",
+      "new": "very",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 34,
+      "pos": 33,
+      "old": "the",
+      "new": "even",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 35,
+      "pos": 34,
+      "old": "specific",
+      "new": "precise",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 35,
+      "pos": 34,
+      "old": "specific",
+      "new": "exact",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 35,
+      "pos": 34,
+      "old": "specific",
+      "new": "subtle",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 35,
+      "pos": 34,
+      "old": "specific",
+      "new": "overall",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 35,
+      "pos": 34,
+      "old": "specific",
+      "new": "other",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 36,
+      "pos": 35,
+      "old": "word",
+      "new": "sentence",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 36,
+      "pos": 35,
+      "old": "word",
+      "new": "language",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 36,
+      "pos": 35,
+      "old": "word",
+      "new": "wording",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 36,
+      "pos": 35,
+      "old": "word",
+      "new": "words",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 36,
+      "pos": 35,
+      "old": "word",
+      "new": "character",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 37,
+      "pos": 36,
+      "old": "choices",
+      "new": "choice",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 37,
+      "pos": 36,
+      "old": "choices",
+      "new": "usage",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 37,
+      "pos": 36,
+      "old": "choices",
+      "new": "combinations",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 37,
+      "pos": 36,
+      "old": "choices",
+      "new": "ings",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 37,
+      "pos": 36,
+      "old": "choices",
+      "new": "use",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 38,
+      "pos": 37,
+      "old": "that",
+      "new": "to",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 38,
+      "pos": 37,
+      "old": "that",
+      "new": "which",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 38,
+      "pos": 37,
+      "old": "that",
+      "new": "will",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 38,
+      "pos": 37,
+      "old": "that",
+      "new": "can",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 38,
+      "pos": 37,
+      "old": "that",
+      "new": "may",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 39,
+      "pos": 38,
+      "old": "reveal",
+      "new": "indicate",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 39,
+      "pos": 38,
+      "old": "reveal",
+      "new": "determine",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 39,
+      "pos": 38,
+      "old": "reveal",
+      "new": "signal",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 39,
+      "pos": 38,
+      "old": "reveal",
+      "new": "influence",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 39,
+      "pos": 38,
+      "old": "reveal",
+      "new": "suggest",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 40,
+      "pos": 39,
+      "old": "whether",
+      "new": "if",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 40,
+      "pos": 39,
+      "old": "whether",
+      "new": "that",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 40,
+      "pos": 39,
+      "old": "whether",
+      "new": "why",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 40,
+      "pos": 39,
+      "old": "whether",
+      "new": "when",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 40,
+      "pos": 39,
+      "old": "whether",
+      "new": "how",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 41,
+      "pos": 40,
+      "old": "the",
+      "new": "an",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 41,
+      "pos": 40,
+      "old": "the",
+      "new": "their",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 41,
+      "pos": 40,
+      "old": "the",
+      "new": "each",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 41,
+      "pos": 40,
+      "old": "the",
+      "new": "this",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 41,
+      "pos": 40,
+      "old": "the",
+      "new": "your",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 42,
+      "pos": 41,
+      "old": "expressed",
+      "new": "authors",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 42,
+      "pos": 41,
+      "old": "expressed",
+      "new": "overall",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 42,
+      "pos": 41,
+      "old": "expressed",
+      "new": "author",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 42,
+      "pos": 41,
+      "old": "expressed",
+      "new": "written",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 42,
+      "pos": 41,
+      "old": "expressed",
+      "new": "writers",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 43,
+      "pos": 42,
+      "old": "opinion",
+      "new": "sentiment",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 43,
+      "pos": 42,
+      "old": "opinion",
+      "new": "emotion",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 43,
+      "pos": 42,
+      "old": "opinion",
+      "new": "feeling",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 43,
+      "pos": 42,
+      "old": "opinion",
+      "new": "attitude",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 43,
+      "pos": 42,
+      "old": "opinion",
+      "new": "view",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 44,
+      "pos": 43,
+      "old": "is",
+      "new": "was",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 44,
+      "pos": 43,
+      "old": "is",
+      "new": "seems",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 44,
+      "pos": 43,
+      "old": "is",
+      "new": "are",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 44,
+      "pos": 43,
+      "old": "is",
+      "new": "feels",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 44,
+      "pos": 43,
+      "old": "is",
+      "new": "appears",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 45,
+      "pos": 44,
+      "old": "favorable",
+      "new": "favorably",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 45,
+      "pos": 44,
+      "old": "favorable",
+      "new": "unfavorable",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 45,
+      "pos": 44,
+      "old": "favorable",
+      "new": "favourable",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 45,
+      "pos": 44,
+      "old": "favorable",
+      "new": "agreeable",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 45,
+      "pos": 44,
+      "old": "favorable",
+      "new": "friendly",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 46,
+      "pos": 45,
+      "old": "or",
+      "new": "of",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 46,
+      "pos": 45,
+      "old": "or",
+      "new": "and",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 46,
+      "pos": 45,
+      "old": "or",
+      "new": "is",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 46,
+      "pos": 45,
+      "old": "or",
+      "new": "an",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 46,
+      "pos": 45,
+      "old": "or",
+      "new": "versus",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 47,
+      "pos": 46,
+      "old": "unfavorable",
+      "new": "hostile",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 47,
+      "pos": 46,
+      "old": "unfavorable",
+      "new": "not",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 47,
+      "pos": 46,
+      "old": "unfavorable",
+      "new": "negative",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 47,
+      "pos": 46,
+      "old": "unfavorable",
+      "new": "favorable",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 47,
+      "pos": 46,
+      "old": "unfavorable",
+      "new": "discouraging",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 48,
+      "pos": 47,
+      "old": "to",
+      "new": "for",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 48,
+      "pos": 47,
+      "old": "to",
+      "new": "toward",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 48,
+      "pos": 47,
+      "old": "to",
+      "new": "towards",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 48,
+      "pos": 47,
+      "old": "to",
+      "new": "with",
+      "acc": 0.984375,
+      "delta": -0.015625,
+      "accepted": false
+    },
+    {
+      "iteration": 48,
+      "pos": 47,
+      "old": "to",
+      "new": "of",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 49,
+      "pos": 48,
+      "old": "the",
+      "new": "this",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 49,
+      "pos": 48,
+      "old": "the",
+      "new": "each",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 49,
+      "pos": 48,
+      "old": "the",
+      "new": "your",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 49,
+      "pos": 48,
+      "old": "the",
+      "new": "any",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 49,
+      "pos": 48,
+      "old": "the",
+      "new": "that",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 50,
+      "pos": 49,
+      "old": "reader",
+      "new": "film",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 50,
+      "pos": 49,
+      "old": "reader",
+      "new": "movie",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 50,
+      "pos": 49,
+      "old": "reader",
+      "new": "subject",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 50,
+      "pos": 49,
+      "old": "reader",
+      "new": "story",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    },
+    {
+      "iteration": 50,
+      "pos": 49,
+      "old": "reader",
+      "new": "book",
+      "acc": 1.0,
+      "delta": 0.0,
+      "accepted": false
+    }
+  ]
+}
